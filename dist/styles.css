@@ -1013,7 +1013,8 @@ dialog::backdrop {
   font-size: 0.9rem;
   font-weight: 600;
 }
-.form-field input {
+.form-field input,
+.form-field select {
   width: 100%;
   min-width: 0;
   max-width: 100%;
@@ -1024,6 +1025,7 @@ dialog::backdrop {
   color: var(--ink);
   font-size: 1rem;
 }
+#noise-type { font: inherit; margin-bottom: 18px; }
 .date-fields {
   display: grid;
   grid-template-columns: 1fr 1fr;

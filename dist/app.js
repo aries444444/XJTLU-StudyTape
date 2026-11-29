@@ -15,7 +15,7 @@ import {
   validSettings,
 } from "./core.js";
 import { updateCassette } from "./cassette.js";
-import { initAmbient } from "./ambient.js?v=20261129-auto";
+import { initAmbient } from "./ambient.js?v=20261129-types";
 const ambient = initAmbient();
 const $ = (s) => document.querySelector(s),
   $$ = (s) => [...document.querySelectorAll(s)];

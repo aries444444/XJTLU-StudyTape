@@ -100,18 +100,32 @@ export class AmbientEngine {
 
 export function initAmbient() {
   const engine = new AmbientEngine();
-  let running = false;
-  const stop = () => { running = false; engine.stop(); };
+  const picker = document.querySelector('#noise-type');
+  const key = 'study-tape-noise-type';
+  let track = 'rain', running = false, version = 0;
+  try {
+    const saved = localStorage.getItem(key);
+    if (['rain', 'brook', 'pad'].includes(saved)) track = saved;
+  } catch { /* Preferences are optional. */ }
+  picker.value = track;
+  const play = () => {
+    const current = ++version;
+    engine.play(track).catch(() => {
+      if (current === version) engine.stop();
+    });
+  };
+  const stop = () => { running = false; version++; engine.stop(); };
+  picker.addEventListener('change', () => {
+    track = picker.value;
+    try { localStorage.setItem(key, track); } catch { /* Keep the current choice. */ }
+    if (running) play();
+  });
   window.addEventListener('pagehide', stop);
   return {
     setRunning(value) {
       if (value === running) return;
-      running = value;
-      if (running) {
-        engine.play('rain').catch(() => {
-          engine.stop();
-        });
-      } else engine.stop();
+      if (value) { running = true; play(); }
+      else stop();
     },
   };
 }

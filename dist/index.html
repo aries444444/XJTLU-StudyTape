@@ -17,7 +17,7 @@
       type="font/ttf"
       crossorigin
     />
-    <link rel="stylesheet" href="styles.css?v=20261129-auto" />
+    <link rel="stylesheet" href="styles.css?v=20261129-types" />
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="sprite">
@@ -369,7 +369,7 @@
     <dialog id="settings-dialog" aria-labelledby="settings-title">
       <form id="settings-form">
         <div class="dialog-heading">
-          <h2 id="settings-title">学费设置</h2>
+          <h2 id="settings-title">学费与偏好</h2>
           <button
             type="button"
             class="dialog-close icon-button"
@@ -380,6 +380,13 @@
             </svg>
           </button>
         </div>
+        <label class="form-field">白噪音类型
+          <select id="noise-type" name="noise-type">
+            <option value="rain">窗边细雨</option>
+            <option value="brook">林间溪流</option>
+            <option value="pad">柔和氛围</option>
+          </select>
+        </label>
         <fieldset class="tuition-choice">
           <legend>每学年学费</legend>
           <div class="tuition-options">
@@ -473,6 +480,6 @@
       <p id="day-detail"></p>
     </dialog>
     <div id="toast" class="toast" role="status" hidden></div>
-    <script type="module" src="app.js?v=20261129-auto"></script>
+    <script type="module" src="app.js?v=20261129-types"></script>
   </body>
 </html>
