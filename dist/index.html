@@ -17,7 +17,7 @@
       type="font/ttf"
       crossorigin
     />
-    <link rel="stylesheet" href="styles.css?v=20261128-tape" />
+    <link rel="stylesheet" href="styles.css?v=20261129-auto" />
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="sprite">
@@ -189,22 +189,7 @@
               </div>
               <span id="session-estimate" class="estimate"></span>
             </div>
-        <section class="sound-panel" id="sound-panel" aria-labelledby="sound-title">
-          <div class="sound-heading">
-            <span class="sound-symbol" aria-hidden="true"></span>
-            <div><h2 id="sound-title">白噪音</h2><p id="sound-status" role="status">声音已关闭</p></div>
-          </div>
-          <div class="sound-controls">
-            <select id="sound-track" aria-label="选择白噪音">
-              <option value="rain">窗边细雨</option>
-              <option value="brook">林间溪流</option>
-              <option value="pad">柔和氛围</option>
-            </select>
-            <button id="sound-toggle" class="sound-switch" aria-pressed="false">开启声音</button>
-            <label class="sound-volume">音量 <input id="sound-volume" type="range" min="0" max="100" value="25" aria-label="声音音量"><output id="sound-volume-value" for="sound-volume">25%</output></label>
-            <label class="sound-follow"><input id="sound-follow" type="checkbox">随专注启停</label>
-          </div>
-        </section>
+
           </div>
         </section>
         <div class="ledger-layout">
@@ -488,6 +473,6 @@
       <p id="day-detail"></p>
     </dialog>
     <div id="toast" class="toast" role="status" hidden></div>
-    <script type="module" src="app.js"></script>
+    <script type="module" src="app.js?v=20261129-auto"></script>
   </body>
 </html>

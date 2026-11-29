@@ -99,67 +99,19 @@ export class AmbientEngine {
 }
 
 export function initAmbient() {
-  const $ = selector => document.querySelector(selector);
   const engine = new AmbientEngine();
-  const key = 'study-tape-audio-v1';
-  let prefs = { track: 'rain', volume: 25, follow: false };
-  try {
-    const saved = JSON.parse(localStorage.getItem(key));
-    if (saved && ['rain', 'brook', 'pad'].includes(saved.track)) prefs.track = saved.track;
-    if (Number.isFinite(saved?.volume)) prefs.volume = Math.max(0, Math.min(100, saved.volume));
-    prefs.follow = saved?.follow === true;
-  } catch { /* Optional preferences must not block the timer. */ }
-  let enabled = false, running = false, version = 0;
-  const names = { rain: '窗边细雨', brook: '林间溪流', pad: '柔和氛围' };
-  const save = () => {
-    try { localStorage.setItem(key, JSON.stringify(prefs)); } catch { /* Keep working without storage. */ }
-  };
-  const render = (status) => {
-    $('#sound-toggle').textContent = enabled ? '关闭声音' : '开启声音';
-    $('#sound-toggle').setAttribute('aria-pressed', String(enabled));
-    $('#sound-status').textContent = status;
-    $('#sound-panel').classList.toggle('sound-active', enabled && (!prefs.follow || running));
-  };
-  async function update() {
-    const current = ++version;
-    if (!enabled || (prefs.follow && !running)) {
-      engine.stop();
-      render(enabled ? '等待开始专注' : '声音已关闭');
-      return;
-    }
-    render('正在开启…');
-    try {
-      const playing = await engine.play(prefs.track);
-      if (current !== version || !playing) return;
-      render(`正在播放 · ${names[prefs.track]}`);
-    } catch {
-      if (current !== version) return;
-      engine.stop();
-      enabled = false;
-      render('暂时无法播放，请再点击开启声音');
-    }
-  }
-  $('#sound-track').value = prefs.track;
-  $('#sound-volume').value = prefs.volume;
-  $('#sound-volume-value').textContent = `${prefs.volume}%`;
-  $('#sound-follow').checked = prefs.follow;
-  engine.setVolume(prefs.volume / 100);
-  $('#sound-toggle').addEventListener('click', () => { enabled = !enabled; update(); });
-  $('#sound-track').addEventListener('change', e => { prefs.track = e.target.value; save(); update(); });
-  $('#sound-volume').addEventListener('input', e => {
-    prefs.volume = Number(e.target.value);
-    engine.setVolume(prefs.volume / 100);
-    $('#sound-volume-value').textContent = `${prefs.volume}%`;
-    save();
-  });
-  $('#sound-follow').addEventListener('change', e => { prefs.follow = e.target.checked; save(); update(); });
-  window.addEventListener('pagehide', () => { enabled = false; version++; engine.stop(); render('声音已关闭'); });
-  render('声音已关闭');
+  let running = false;
+  const stop = () => { running = false; engine.stop(); };
+  window.addEventListener('pagehide', stop);
   return {
     setRunning(value) {
       if (value === running) return;
       running = value;
-      if (prefs.follow) update();
+      if (running) {
+        engine.play('rain').catch(() => {
+          engine.stop();
+        });
+      } else engine.stop();
     },
   };
 }
